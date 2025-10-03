@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gameficação</title>
+    <link rel="stylesheet" href="./css/tela.css">
+</head>
+
+<body>
+    <div class="container">
+        <button id="btnSair" class="botao-sair" onclick="voltarLogin()">Sair</button>
+        <div class="cabecalho">
+            <h1>Dashboard de Indicações</h1>
+            <div class="info-usuario">
+                <div class="avatar-usuario" id="avatarUsuario">U</div>
+                <div>
+                    <div class="nome-usuario" id="nomeUsuario">Usuário</div>
+                    <div id="emailUsuario" style="color: #999; font-size: 14px;">email@email.com</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="secao">
+            <div class="titulo-secao">
+                🔗 Área de Indicação
+            </div>
+
+            <div class="caixa-link-indicacao">
+                <p style="color: #666; margin-bottom: 10px; font-size: 14px;">Compartilhe seu link e ganhe comissões:
+                </p>
+                <div class="link-indicacao">
+                    <input type="text" class="input-link" value="https://sistema.com/indique?ref=usuario123" readonly
+                        id="linkIndicacao">
+                    <button class="botao-copiar" onclick="copiarLink()">📋 Copiar Link</button>
+                </div>
+            </div>
+
+            <div class="grade-estatisticas">
+                <div class="cartao-estatistica">
+                    <div class="icone-estatistica">✅</div>
+                    <div class="valor-estatistica">24</div>
+                    <div class="rotulo-estatistica">Pessoas Indicadas</div>
+                </div>
+                <div class="cartao-estatistica">
+                    <div class="icone-estatistica">💸</div>
+                    <div class="valor-estatistica">R$ 3.480</div>
+                    <div class="rotulo-estatistica">Total de Vendas</div>
+                </div>
+                <div class="cartao-estatistica">
+                    <div class="icone-estatistica">💰</div>
+                    <div class="valor-estatistica">R$ 520</div>
+                    <div class="rotulo-estatistica">Total de Cash</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="secao">
+            <div class="titulo-secao">
+                🎮 Área de Gamificação
+            </div>
+
+            <div class="info-nivel">
+                <div>
+                    <span class="emblema-nivel prata">Nível: Prata</span>
+                </div>
+                <div class="info-progresso">
+                    <strong>3/10</strong> indicações para o próximo nível
+                </div>
+            </div>
+
+            <div class="container-barra-progresso">
+                <div class="barra-progresso" style="width: 30%;">
+                    30%
+                </div>
+            </div>
+
+            <h3 style="color: #7fc15e; margin-bottom: 15px; font-size: 18px;">🏆 Conquistas</h3>
+            <div class="grade-conquistas">
+                <div class="conquista">
+                    <div class="icone-conquista">🥇</div>
+                    <div class="nome-conquista">Primeira Indicação</div>
+                </div>
+                <div class="conquista">
+                    <div class="icone-conquista">🔥</div>
+                    <div class="nome-conquista">10 Indicações</div>
+                </div>
+                <div class="conquista">
+                    <div class="icone-conquista">💎</div>
+                    <div class="nome-conquista">R$ 500 em Cash</div>
+                </div>
+                <div class="conquista">
+                    <div class="icone-conquista">⭐</div>
+                    <div class="nome-conquista">Vendedor Top</div>
+                </div>
+                <div class="conquista bloqueada">
+                    <div class="icone-conquista">👑</div>
+                    <div class="nome-conquista">50 Indicações</div>
+                </div>
+                <div class="conquista bloqueada">
+                    <div class="icone-conquista">🚀</div>
+                    <div class="nome-conquista">Nível Ouro</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="secao">
+            <div class="titulo-secao">
+                🏅 Ranking de Indicadores
+            </div>
+
+            <ul class="lista-ranking">
+                <li class="item-ranking">
+                    <div class="posicao-ranking top3">1</div>
+                    <div class="avatar-ranking" style="background: linear-gradient(135deg, #FFD700, #FFA500);"></div>
+                    <div class="info-ranking">
+                        <div class="nome-ranking">Maria Santos</div>
+                        <div class="estatisticas-ranking">87 indicações • R$ 1.240 cash</div>
+                    </div>
+                </li>
+                <li class="item-ranking">
+                    <div class="posicao-ranking top3">2</div>
+                    <div class="avatar-ranking" style="background: linear-gradient(135deg, #C0C0C0, #808080);"></div>
+                    <div class="info-ranking">
+                        <div class="nome-ranking">Carlos Oliveira</div>
+                        <div class="estatisticas-ranking">65 indicações • R$ 980 cash</div>
+                    </div>
+                </li>
+                <li class="item-ranking">
+                    <div class="posicao-ranking top3">3</div>
+                    <div class="avatar-ranking" style="background: linear-gradient(135deg, #CD7F32, #8B4513);"></div>
+                    <div class="info-ranking">
+                        <div class="nome-ranking">Ana Paula</div>
+                        <div class="estatisticas-ranking">52 indicações • R$ 780 cash</div>
+                    </div>
+                </li>
+                <li class="item-ranking" style="background: #e8f5e9; border: 2px solid #7fc15e;">
+                    <div class="posicao-ranking">8</div>
+                    <div class="avatar-ranking" style="background: linear-gradient(135deg, #83D475, #C5E8B7);"></div>
+                    <div class="info-ranking">
+                        <div class="nome-ranking">Você (João da Silva)</div>
+                        <div class="estatisticas-ranking">24 indicações • R$ 520 cash</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function preencherUsuario() {
+            const usuario = JSON.parse(localStorage.getItem('usuarioLogado'));
+            if (!usuario) {
+                window.location.href = 'login-cadastro.html';
+                return;
+            }
+            document.getElementById('nomeUsuario').textContent = usuario.nome;
+            document.getElementById('emailUsuario').textContent = usuario.email;
+            const iniciais = usuario.nome.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+            document.getElementById('avatarUsuario').textContent = iniciais;
+            const link = document.getElementById('linkIndicacao');
+            if (link) link.value = `https://sistema.com/indique?ref=${usuario.email.replace(/[^a-zA-Z0-9]/g,'')}`;
+        }
+
+        preencherUsuario();
+
+        function copiarLink() {
+            const inputLink = document.getElementById('linkIndicacao');
+            inputLink.select();
+            inputLink.setSelectionRange(0, 99999);
+
+            navigator.clipboard.writeText(inputLink.value).then(() => {
+                const botao = document.querySelector('.botao-copiar');
+                const textoOriginal = botao.innerHTML;
+                botao.innerHTML = '✓ Copiado!';
+                botao.style.background = '#4CAF50';
+
+                setTimeout(() => {
+                    botao.innerHTML = textoOriginal;
+                    botao.style.background = '#7fc15e';
+                }, 2000);
+            });
+        }
+
+        function voltarLogin() {
+            localStorage.removeItem('usuarioLogado');
+            window.location.href = 'login-cadastro.html';
+        }
+    </script>
+</body>
+
+</html>

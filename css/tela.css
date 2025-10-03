@@ -1,0 +1,342 @@
+.botao-sair {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    padding: 10px 24px;
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.1);
+    transition: background 0.3s, transform 0.2s;
+    z-index: 10;
+}
+
+.botao-sair:hover {
+    background: #c0392b;
+    transform: translateY(-2px) scale(1.04);
+}
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #83D475 0%, #C5E8B7 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .cabecalho {
+        background: white;
+        padding: 20px 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .cabecalho h1 {
+        color: #7fc15e;
+        font-size: 28px;
+    }
+
+    .info-usuario {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .avatar-usuario {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #83D475 0%, #C5E8B7 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .nome-usuario {
+        color: #333;
+        font-weight: 600;
+    }
+
+    .secao {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 25px;
+    }
+
+    .titulo-secao {
+        color: #7fc15e;
+        font-size: 22px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .caixa-link-indicacao {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        border: 2px dashed #7fc15e;
+        margin-bottom: 20px;
+    }
+
+    .link-indicacao {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .input-link {
+        flex: 1;
+        padding: 12px 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        background: white;
+        color: #666;
+    }
+
+    .botao-copiar {
+        padding: 12px 25px;
+        background: #7fc15e;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        white-space: nowrap;
+    }
+
+    .botao-copiar:hover {
+        background: #6ba84e;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(127, 193, 94, 0.3);
+    }
+
+    .grade-estatisticas {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .cartao-estatistica {
+        background: linear-gradient(135deg, #83D475 0%, #C5E8B7 100%);
+        padding: 25px;
+        border-radius: 12px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+    }
+
+    .cartao-estatistica:hover {
+        transform: translateY(-5px);
+    }
+
+    .icone-estatistica {
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+
+    .valor-estatistica {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .rotulo-estatistica {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    .info-nivel {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .emblema-nivel {
+        background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+        padding: 8px 20px;
+        border-radius: 20px;
+        color: white;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .emblema-nivel.bronze {
+        background: linear-gradient(135deg, #CD7F32 0%, #8B4513 100%);
+    }
+
+    .emblema-nivel.prata {
+        background: linear-gradient(135deg, #C0C0C0 0%, #808080 100%);
+    }
+
+    .emblema-nivel.ouro {
+        background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    }
+
+    .info-progresso {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .container-barra-progresso {
+        background: #f0f0f0;
+        height: 30px;
+        border-radius: 15px;
+        overflow: hidden;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .barra-progresso {
+        background: linear-gradient(90deg, #83D475 0%, #7fc15e 100%);
+        height: 100%;
+        width: 30%;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 12px;
+        transition: width 0.5s ease;
+    }
+
+    .grade-conquistas {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 15px;
+    }
+
+    .conquista {
+        text-align: center;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        transition: all 0.3s;
+    }
+
+    .conquista:hover {
+        background: #e9ecef;
+        transform: scale(1.05);
+    }
+
+    .conquista.bloqueada {
+        opacity: 0.4;
+    }
+
+    .icone-conquista {
+        font-size: 40px;
+        margin-bottom: 8px;
+    }
+
+    .nome-conquista {
+        font-size: 12px;
+        color: #666;
+        font-weight: 600;
+    }
+
+    .lista-ranking {
+        list-style: none;
+    }
+
+    .item-ranking {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        transition: all 0.3s;
+    }
+
+    .item-ranking:hover {
+        background: #e9ecef;
+        transform: translateX(5px);
+    }
+
+    .posicao-ranking {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #83D475 0%, #7fc15e 100%);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .posicao-ranking.top3 {
+        background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    }
+
+    .avatar-ranking {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #ddd;
+    }
+
+    .info-ranking {
+        flex: 1;
+    }
+
+    .nome-ranking {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 3px;
+    }
+
+    .estatisticas-ranking {
+        font-size: 12px;
+        color: #666;
+    }
+
+    @media (max-width: 768px) {
+        .cabecalho {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .link-indicacao {
+            flex-direction: column;
+        }
+
+        .grade-estatisticas {
+            grid-template-columns: 1fr;
+        }
+
+        .secao {
+            padding: 20px;
+        }
+    }

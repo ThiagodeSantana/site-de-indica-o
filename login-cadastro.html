@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login e Cadastro</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
     <div class="container">
@@ -69,19 +69,32 @@
             try {
                 usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
             } catch {}
+            if (usuarios.some(u => u.email === usuario.email)) {
+                alert('Já existe um usuário cadastrado com este e-mail.');
+                return;
+            }
             usuarios.push(usuario);
             localStorage.setItem('usuarios', JSON.stringify(usuarios));
-
-            const blob = new Blob([JSON.stringify(usuarios, null, 2)], {type: 'application/json'});
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'usuarios.json';
-            a.click();
-            URL.revokeObjectURL(a.href);
-
             alert('Cadastro realizado com sucesso!');
             showLogin();
             this.reset();
+        });
+
+        document.querySelector('#login-box form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const senha = document.getElementById('login-password').value;
+            let usuarios = [];
+            try {
+                usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
+            } catch {}
+            const usuario = usuarios.find(u => u.email === email && u.senha === senha);
+            if (usuario) {
+                localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
+                window.location.href = 'tela.html';
+            } else {
+                alert('E-mail ou senha inválidos.');
+            }
         });
     </script>
 </body>
