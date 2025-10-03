@@ -10,18 +10,19 @@
 
 <body>
     <div class="container">
-        <button id="btnSair" class="botao-sair" onclick="voltarLogin()">Sair</button>
+        <!-- Cabeçalho -->
         <div class="cabecalho">
             <h1>Dashboard de Indicações</h1>
             <div class="info-usuario">
-                <div class="avatar-usuario" id="avatarUsuario">U</div>
+                <div class="avatar-usuario">JD</div>
                 <div>
-                    <div class="nome-usuario" id="nomeUsuario">Usuário</div>
-                    <div id="emailUsuario" style="color: #999; font-size: 14px;">email@email.com</div>
+                    <div class="nome-usuario">João da Silva</div>
+                    <div style="color: #999; font-size: 14px;">usuario123</div>
                 </div>
             </div>
         </div>
 
+        <!-- Área de Indicação -->
         <div class="secao">
             <div class="titulo-secao">
                 🔗 Área de Indicação
@@ -56,11 +57,13 @@
             </div>
         </div>
 
+        <!-- Área de Gamificação -->
         <div class="secao">
             <div class="titulo-secao">
                 🎮 Área de Gamificação
             </div>
 
+            <!-- Sistema de Níveis -->
             <div class="info-nivel">
                 <div>
                     <span class="emblema-nivel prata">Nível: Prata</span>
@@ -76,6 +79,7 @@
                 </div>
             </div>
 
+            <!-- Medalhas e Conquistas -->
             <h3 style="color: #7fc15e; margin-bottom: 15px; font-size: 18px;">🏆 Conquistas</h3>
             <div class="grade-conquistas">
                 <div class="conquista">
@@ -105,6 +109,7 @@
             </div>
         </div>
 
+        <!-- Ranking -->
         <div class="secao">
             <div class="titulo-secao">
                 🏅 Ranking de Indicadores
@@ -148,22 +153,6 @@
     </div>
 
     <script>
-        function preencherUsuario() {
-            const usuario = JSON.parse(localStorage.getItem('usuarioLogado'));
-            if (!usuario) {
-                window.location.href = 'login-cadastro.html';
-                return;
-            }
-            document.getElementById('nomeUsuario').textContent = usuario.nome;
-            document.getElementById('emailUsuario').textContent = usuario.email;
-            const iniciais = usuario.nome.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
-            document.getElementById('avatarUsuario').textContent = iniciais;
-            const link = document.getElementById('linkIndicacao');
-            if (link) link.value = `https://sistema.com/indique?ref=${usuario.email.replace(/[^a-zA-Z0-9]/g,'')}`;
-        }
-
-        preencherUsuario();
-
         function copiarLink() {
             const inputLink = document.getElementById('linkIndicacao');
             inputLink.select();
@@ -180,11 +169,6 @@
                     botao.style.background = '#7fc15e';
                 }, 2000);
             });
-        }
-
-        function voltarLogin() {
-            localStorage.removeItem('usuarioLogado');
-            window.location.href = 'login-cadastro.html';
         }
     </script>
 </body>
